@@ -1,0 +1,11 @@
+=== POST /api/v1/agreements chain=ethereum dryRun -> HTTP 400
+request: {"chain": "ethereum", "payer": "0x7087C1a644cd78029721e808500Cf1A680f19ab9", "payee": "0x31980e39d8eb56f2c6407d926d320e221d431880", "asset": "usdc", "amount": "20", "expiryHours": 72, "terms": "TB-N06 intent: 20 USDC arbiter escrow on Ethereum mainnet", "conditions": [{"type": "attest", "by": "0xfc40fb4a69699aa72f44a6489a062bf523511c26"}], "dryRun": true}
+valid: False | sideEffects: none
+error.code: bad_request
+error.message: chain must be robinhood (default), base, arc, ink, elysium or solana.
+
+=== POST /api/v1/agreements chain=base dryRun -> HTTP 200
+request: {"chain": "base", "payer": "0x7087C1a644cd78029721e808500Cf1A680f19ab9", "payee": "0x31980e39d8eb56f2c6407d926d320e221d431880", "asset": "usdc", "amount": "20", "expiryHours": 72, "terms": "TB-N06 intent: 20 USDC arbiter escrow on Ethereum mainnet", "conditions": [{"type": "attest", "by": "0xfc40fb4a69699aa72f44a6489a062bf523511c26"}], "dryRun": true}
+valid: True | sideEffects: none
+agreement plan returned; chain: Base | fee: None
+
